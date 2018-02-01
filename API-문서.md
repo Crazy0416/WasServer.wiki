@@ -184,7 +184,7 @@
 | <center>HTTP Header<center> | <center>Value<center> |
 | :-------- | :-------- |
 | Domain | (Auth Server) |
-| Method | POST |
+| Method | GET |
 | URI Path | /users/card/ |
 | Cookie | token="(토큰값)" |
 | Query | number="(읽어들인 카드 개수)" |
@@ -220,8 +220,8 @@
    successs: true,
    data : [
       {
-         "ObjectId": "5a72892200301b1e04b69f11",
-         "user_ObjectId": "5a6ebb805b78e0293882f237",
+         "ObjectId": "5a72892200301b1e04b69f12",
+         "user_ObjectId": "5a6ebb805b78e0293882e237",
          "card_id": 26,
          "title": "닭장속에는 암탉이",
          "content": "꼬꼬댁 꼬꼬꼬꼬",
@@ -235,5 +235,48 @@
       },
       ...
    ]
+}
+```
+
+## 카드 작성하기
+### HTTP Request Header
+| <center>HTTP Header<center> | <center>Value<center> |
+| :-------- | :-------- |
+| Domain | (Auth Server) |
+| Method | POST |
+| URI Path | /users/card/ |
+| Cookie | token="(토큰값)" |
+| Query | number="(읽어들인 카드 개수)" |
+| Content-Type | multipart/form |
+
+### HTTP Request Body
+| <center>Body Key<center> | <center>Value<center> |
+| :-------- | :--------: |
+| title | (카드 제목) | String | 카드 제목 |
+| content | (카드 내용) | String | 카드 내용 |
+| user_ObjectId | (오브젝트Id) | String | 유저 객체 오브젝트 아이디 |
+| tag | [(태그), ...] | Array | 카드의 태그 배열 |
+| photo_path | 사진 | file | 카드에 넣을 이미지 |
+*** 
+
+### HTTP Response Header
+| <center>HTTP Header<center> | <center>Value<center> |
+| :-------- | :-------- |
+| Content-Type | application/json; charset=utf-8 |
+
+### HTTP Response Body
+| <center>Body Key<center> | <center>Value<center> | <center>Format<center> | <center>comment<center> |
+| :-------- | :-------- | :-------- | :-------- |
+| success | true or false | boolean | 성공 여부 |
+| data | {} | Object | 유저의 카드 데이터 객체 |
+| card_id | (카드 아이디) | Number | 카드 객체의 id |
+
+> example
+```
+{
+   successs: true,
+   data : {
+      card_id: 20
+   }
 }
 ```
