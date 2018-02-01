@@ -22,7 +22,7 @@
 
 ### HTTP Request Body
 | <center>Body Key<center> | <center>Value<center> | <center>Format<center> | <center>comment<center> |
-| :-------- | :-------- |
+| :-------- | :-------- | :-------- | :-------- |
 | uid | (유저 아이디) | String | 유저 아이디 |
 | password | (유저 패스워드) | String | 유저 패스워드 |
 
