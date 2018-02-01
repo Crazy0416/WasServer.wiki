@@ -178,3 +178,62 @@
    ...
 ]
 ```
+
+## 유저가 작성한 카드 리스트 받기
+### HTTP Request Header
+| <center>HTTP Header<center> | <center>Value<center> |
+| :-------- | :-------- |
+| Domain | (Auth Server) |
+| Method | POST |
+| URI Path | /users/card/ |
+| Cookie | token="(토큰값)" |
+| Query | number="(읽어들인 카드 개수)" |
+
+### HTTP Request Body
+> Nothing
+***
+
+### HTTP Response Header
+| <center>HTTP Header<center> | <center>Value<center> |
+| :-------- | :-------- |
+| Content-Type | application/json; charset=utf-8 |
+
+### HTTP Response Body
+| <center>Body Key<center> | <center>Value<center> | <center>Format<center> | <center>comment<center> |
+| :-------- | :-------- | :-------- | :-------- |
+| success | true or false | boolean | 성공 여부 |
+| data | [] | Array | 유저의 카드 데이터 Array |
+| _ | (카드 객체) | Object | 유저의 카드 객체 |
+| ObjectId | (오브젝트 아이디) | String | mongoDB 카드 오브젝트 Id |
+| user_ObjectId | (오브젝트 아이디) | String | mongoDB 유저의 오브젝트 Id |
+| card_id | (카드 id) | Number | 카드 객체의 id |
+| title | (카드 제목) | String | 카드 객체의 제목 |
+| content | (카드 내용) | String | 카드 객체의 내용 |
+| photo_path | (카드 이미지 url) | String | 카드 객체 이미지의 url |
+| register_time | (카드 생성시간) | Date | 카드 객체의 생성시간 |
+| tag | [(태그이름), ...] | Array | 카드 객체가 가진 태그의 배열 |
+
+
+> example
+```
+{
+   successs: true,
+   data : [
+      {
+         "ObjectId": "5a72892200301b1e04b69f11",
+         "user_ObjectId": "5a6ebb805b78e0293882f237",
+         "card_id": 26,
+         "title": "닭장속에는 암탉이",
+         "content": "꼬꼬댁 꼬꼬꼬꼬",
+         "photo_path": "http://localhost:3030/images/uploads/김민호-1517455650120-35071-239710.jpg",
+         "register_time": "2018-02-01T03:24:35.693Z",
+         "tag": [
+             "#암탉",
+             "#귀여웡",
+             "#닭"
+         ]
+      },
+      ...
+   ]
+}
+```
