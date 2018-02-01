@@ -1,6 +1,6 @@
 # TagTalk WAS url 문서
-[url 문서](https://github.com/Crazy0416/WasServer/wiki)
-[API 문서]
+* [url 문서](https://github.com/Crazy0416/WasServer/wiki)
+* [API 문서]
 
 # URL 문서
 > 페이지 response url
